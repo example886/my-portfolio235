@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOUVIL | أشهى الوصفات العالمية والعربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --bg-soft: #12151c;
+      --card: #161a23;
+      --border: rgba(255, 152, 0, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #ff9800;
+      --accent-hover: #f57c00;
+      --accent-soft: rgba(255, 152, 0, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --card: #ffffff;
+      --border: rgba(245, 124, 0, 0.28);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container { width: min(100% - 2rem, 1220px); margin-inline: auto; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 17, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    [data-theme="light"] .header { background: rgba(248, 250, 252, 0.9); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+    .logo-icon { font-size: 1.7rem; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav a:hover, .nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 1.05rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .badge {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      background: var(--accent);
+      color: #0b0d11;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding-inline: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #0b0d11;
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 152, 0, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-sm { padding: 0.55rem 1.25rem; font-size: 0.9rem; }
+
+    /* Hero */
+    .hero { padding: clamp(3rem, 7vw, 5.2rem) 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 1.1rem;
+    }
+    .hero-text h1 span {
+      display: block;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 44ch;
+      margin-bottom: 1.8rem;
+    }
+    .hero-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 10;
+      background: var(--card);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Section Headings */
+    .section { padding: clamp(3rem, 6vw, 4.8rem) 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-title h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.7rem);
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+      color: var(--accent);
+    }
+    .divider::before, .divider::after {
+      content: "";
+      width: 85px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* Why Us Cards */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .why-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.6rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .why-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .why-icon { font-size: 2.6rem; margin-bottom: 0.8rem; display: inline-block; }
+    .why-card h3 { font-size: 1.35rem; margin-bottom: 0.55rem; }
+    .why-card p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Filters & Search Bar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .filter-btn {
+      padding: 0.48rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0d11;
+      border-color: var(--accent);
+    }
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Recipes Grid */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.6rem;
+    }
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .recipe-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .recipe-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1d212b;
+    }
+    .recipe-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .recipe-card:hover .recipe-img-wrap img { transform: scale(1.06); }
+    .wish-btn {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(11, 13, 17, 0.72);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+    }
+    .wish-btn.active { color: #ef4444; }
+    .recipe-body {
+      padding: 1.35rem;
+      text-align: center;
+      display: grid;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .recipe-body h3 { font-size: 1.35rem; font-weight: 800; }
+    .recipe-time { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.5rem; }
+
+    /* Stats */
+    .stats-section {
+      background: var(--bg-soft);
+      border-block: 1px solid var(--border-subtle);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 2.3rem;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .stat-box span { color: var(--muted); font-weight: 600; }
+
+    /* Contact */
+    .contact-form {
+      max-width: 640px;
+      margin-inline: auto;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.75);
+    }
+    .modal-card {
+      width: min(100%, 560px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      position: relative;
+      display: grid;
+      gap: 1rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+    }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .modal-list { padding-right: 1.25rem; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 95;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.6rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-text p { margin-inline: auto; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-scroll="home">
+        <span class="logo-icon">🍔</span>
+        <span>NOUVIL</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home" class="active" data-scroll="home">الرئيسية</a>
+        <a href="#about" data-scroll="about">من نحن</a>
+        <a href="#recipes" data-scroll="recipes">الوصفات</a>
+        <a href="#stats" data-scroll="stats">الإحصائيات</a>
+        <a href="#contact" data-scroll="contact">تواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="focusSearch" title="بحث">🔍</button>
+        <button class="icon-btn" id="wishBtn" title="المفضلة">
+          ♥ <span class="badge hidden" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="تبديل المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Welcome To <span>NOUVIL</span></h1>
+          <p>اكتشف أشهى الوصفات العالمية والعربية مع تصميم عصري وتجربة تصفح سريعة ومريحة على جميع الشاشات.</p>
+          <a href="#recipes" class="btn btn-accent" data-scroll="recipes">استكشف الوصفات</a>
+        </div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="أطباق NOUVIL الشهية" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Why NOUVIL Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>لماذا NOUVIL ؟</h2>
+          <div class="divider">👨‍🍳</div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <span class="why-icon">🍔</span>
+            <h3>وصفات يومية</h3>
+            <p>جديد كل يوم! وصفات لذيذة وسهلة التحضير بمكونات متوفرة في كل مطبخ.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">🔥</span>
+            <h3>أفضل الشيفات</h3>
+            <p>فريق من أمهر الشيفات يقدم لك أسرار النكهات الأصلية وخطوات الطهي الدقيقة.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">🌱</span>
+            <h3>طعام صحي</h3>
+            <p>نقدم وجبات صحية ومتوازنة لمحبي الأكل المتوازن والطاقة اليومية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section class="section" id="recipes">
+      <div class="container">
+        <div class="section-title">
+          <h2>أشهى الوصفات</h2>
+          <div class="divider">👨‍🍳</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-cat="all">الكل</button>
+            <button class="filter-btn" data-cat="fastfood">وجبات سريعة</button>
+            <button class="filter-btn" data-cat="healthy">صحي</button>
+            <button class="filter-btn" data-cat="oriental">شرقي</button>
+          </div>
+          <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن وصفة..." />
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid"></div>
+        <p id="emptyState" class="hidden" style="text-align:center;color:var(--muted);padding:2rem;">لا توجد وصفات مطابقة لبحثك.</p>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats-section" id="stats">
+      <div class="container stats-grid">
+        <div class="stat-box"><strong>+150</strong><span>وصفة متنوعة</span></div>
+        <div class="stat-box"><strong>+25</strong><span>شيف محترف</span></div>
+        <div class="stat-box"><strong>+50K</strong><span>زائر شهرياً</span></div>
+        <div class="stat-box"><strong>4.9/5</strong><span>تقييم المستخدمين</span></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>تواصل معنا</h2>
+          <div class="divider">✉️</div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" class="form-input" placeholder="الاسم الكامل" required />
+          <input type="email" class="form-input" placeholder="البريد الإلكتروني" required />
+          <textarea class="form-input" rows="4" placeholder="اكتب رسالتك أو اقترح وصفة..." required></textarea>
+          <button type="submit" class="btn btn-accent">إرسال الرسالة</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 NOUVIL — جميع الحقوق محفوظة • Pure HTML5, CSS3 & Vanilla JS</div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="closeModal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const RECIPES = [
+      {
+        id: 1,
+        name: "برجر كلاسيك",
+        time: "20 دقيقة",
+        cat: "fastfood",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["شريحتان لحم بقري مفروم", "خبز بريوش محمص", "جبن شيدر", "خس وطماطم وبصل", "صوص خاص"],
+        steps: ["تبّل اللحم بالملح والفلفل واشوِه 3 دقائق لكل وجه.", "أضف شريحة الجبن في الدقيقة الأخيرة.", "رتّب المكونات داخل الخبز وقدّمه ساخناً."]
+      },
+      {
+        id: 2,
+        name: "بيتزا إيطالية",
+        time: "35 دقيقة",
+        cat: "fastfood",
+        img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["عجينة بيتزا طازجة", "صلصة طماطم مع ريحان", "جبن موزاريلا", "طماطم كرزية", "زيت زيتون"],
+        steps: ["افرد العجينة ووزع الصلصة بالتساوي.", "أضف الموزاريلا والطماطم الكرزية.", "اخبزها في فرن ساخن لمدة 12 دقيقة حتى تتحمر."]
+      },
+      {
+        id: 3,
+        name: "دجاج مقلي مقرمش",
+        time: "30 دقيقة",
+        cat: "fastfood",
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["صدور دجاج مقطعة", "دقيق متبل بالبابريكا والثوم", "لبن رائب للتتبيل", "زيت للقلي"],
+        steps: ["انقع الدجاج في اللبن الرائب والتوابل لمدة ساعة.", "غطِّ القطع بالدقيق المتبل جيداً.", "اقلِها على نار متوسطة حتى تصبح ذهبية ومقرمشة."]
+      },
+      {
+        id: 4,
+        name: "سلطة سيزر صحية",
+        time: "15 دقيقة",
+        cat: "healthy",
+        img: "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["خس روماني طازج", "صدر دجاج مشوي", "جبن بارميزان مبشور", "خبز محمص", "صوص سيزر خفيف"],
+        steps: ["قطّع الخس والدجاج المشوي.", "امزج المكونات مع الصوص الخفيف.", "زيّنها بالبارميزان والخبز المحمص."]
+      },
+      {
+        id: 5,
+        name: "ستيك مشوي بالأعشاب",
+        time: "25 دقيقة",
+        cat: "oriental",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["قطعة ستيك بقري", "ثوم مفروم", "روزماري طازج", "زبدة", "ملح وفلفل أسود"],
+        steps: ["اشوِ الستيك في مقلاة ساخنة جداً.", "أضف الزبدة والثوم والروزماري واسقِ الستيك بها.", "اتركه يرتاح 5 دقائق قبل التقطيع."]
+      },
+      {
+        id: 6,
+        name: "مكرونة باستا بالريحان",
+        time: "20 دقيقة",
+        cat: "healthy",
+        img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["مكرونة بيني", "صلصة طماطم طازجة", "أوراق ريحان", "ثوم وزيت زيتون", "جبن مبشور"],
+        steps: ["اسلق المكرونة في ماء مملح.", "حضّر الصلصة بالثوم وزيت الزيتون والطماطم.", "قلّب المكرونة مع الصلصة وقدّمها مع الريحان."]
+      }
+    ];
+
+    function loadWish() {
+      try {
+        const d = JSON.parse(localStorage.getItem("nouvil_wish") || "[]");
+        return Array.isArray(d) ? d : [];
+      } catch {
+        return [];
+      }
+    }
+    function saveWish(arr) {
+      try { localStorage.setItem("nouvil_wish", JSON.stringify(arr)); } catch {}
+    }
+
+    const state = { cat: "all", search: "", wish: loadWish() };
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function updateWishBadge() {
+      $("wishCount").textContent = state.wish.length;
+      $("wishCount").classList.toggle("hidden", state.wish.length === 0);
+      saveWish(state.wish);
+    }
+
+    function renderRecipes() {
+      const list = RECIPES.filter((r) => {
+        const okCat = state.cat === "all" || r.cat === state.cat;
+        const okSearch = r.name.toLowerCase().includes(state.search.trim().toLowerCase());
+        return okCat && okSearch;
+      });
+
+      $("recipesGrid").innerHTML = list.map((r) => {
+        const isWished = state.wish.includes(r.id);
+        return `
+          <article class="recipe-card">
+            <div class="recipe-img-wrap">
+              <img src="${r.img}" alt="${r.name}" loading="lazy" />
+              <button class="wish-btn ${isWished ? "active" : ""}" data-wish="${r.id}" title="أضف للمفضلة">${isWished ? "♥" : "♡"}</button>
+            </div>
+            <div class="recipe-body">
+              <h3>${r.name}</h3>
+              <span class="recipe-time">${r.time}</span>
+              <button class="btn btn-accent btn-sm" data-view="${r.id}">عرض الوصفة</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $("emptyState").classList.toggle("hidden", list.length > 0);
+    }
+
+    function openModal(html) {
+      $("modalBody").innerHTML = html;
+      $("modal").classList.remove("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const scrollEl = e.target.closest("[data-scroll]");
+      if (scrollEl) {
+        e.preventDefault();
+        const target = document.getElementById(scrollEl.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const viewId = e.target.dataset.view;
+      const wishId = e.target.dataset.wish;
+
+      if (viewId) {
+        const r = RECIPES.find((x) => x.id === Number(viewId));
+        if (!r) return;
+        openModal(`
+          <img class="modal-img" src="${r.img}" alt="${r.name}" />
+          <h2>${r.name} <span style="color:var(--accent);font-size:1rem;">(${r.time})</span></h2>
+          <h3>المكونات:</h3>
+          <ul class="modal-list">${r.ingredients.map((i) => `<li>${i}</li>`).join("")}</ul>
+          <h3>طريقة التحضير:</h3>
+          <ol class="modal-list">${r.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+        `);
+      }
+
+      if (wishId) {
+        const id = Number(wishId);
+        if (state.wish.includes(id)) {
+          state.wish = state.wish.filter((x) => x !== id);
+          toast("تمت الإزالة من المفضلة");
+        } else {
+          state.wish.push(id);
+          toast("تمت الإضافة إلى المفضلة ♥");
+        }
+        updateWishBadge();
+        renderRecipes();
+      }
+    });
+
+    $("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.cat = btn.dataset.cat;
+      renderRecipes();
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderRecipes();
+    });
+
+    $("focusSearch").addEventListener("click", () => {
+      document.getElementById("recipes").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("searchInput").focus(), 400);
+    });
+
+    $("wishBtn").addEventListener("click", () => {
+      if (!state.wish.length) {
+        return openModal(`<h3 style="text-align:center;">المفضلة</h3><p style="text-align:center;color:var(--muted);">لم تضف أي وصفات للمفضلة بعد.</p>`);
+      }
+      const items = state.wish.map((id) => {
+        const r = RECIPES.find((x) => x.id === id);
+        if (!r) return "";
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem;border:1px solid var(--border-subtle);border-radius:12px;">
+            <span>${r.name} (${r.time})</span>
+            <button class="btn btn-accent btn-sm" data-view="${r.id}">عرض</button>
+          </div>
+        `;
+      }).join("");
+      openModal(`<h3>وصفاتك المفضلة (${state.wish.length})</h3>${items}`);
+    });
+
+    $("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    });
+
+    $("closeModal").addEventListener("click", () => $("modal").classList.add("hidden"));
+    $("modal").addEventListener("click", (e) => {
+      if (e.target === $("modal")) $("modal").classList.add("hidden");
+    });
+
+    $("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.reset();
+      toast("تم إرسال رسالتك بنجاح! شكراً لتواصلك مع NOUVIL ✅");
+    });
+
+    updateWishBadge();
+    renderRecipes();
+  </script>
+</body>
+</html>
